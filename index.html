@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOM Checklist — Letter of Motivation Master Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f0f;
+    --paper: #f5f0e8;
+    --cream: #ede8dc;
+    --accent: #c8401a;
+    --accent2: #1a4f8a;
+    --gold: #b8860b;
+    --green: #1a6b3a;
+    --warn: #8b1a1a;
+    --border: rgba(15,15,15,0.12);
+    --shadow: 0 4px 24px rgba(15,15,15,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::after {
+    content: 'LOM';
+    position: absolute;
+    right: -0.05em;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(8rem, 18vw, 16rem);
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .header-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+  }
+
+  .header-sub {
+    color: rgba(245,240,232,0.55);
+    font-size: 0.9rem;
+    font-weight: 300;
+    max-width: 520px;
+    margin-bottom: 2rem;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .progress-bar-track {
+    flex: 1;
+    min-width: 200px;
+    height: 6px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #e85d2a);
+    border-radius: 3px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0%;
+  }
+
+  .progress-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.7);
+    white-space: nowrap;
+  }
+
+  .progress-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--paper);
+    line-height: 1;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(15,15,15,0.06);
+  }
+
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: rgba(15,15,15,0.45);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  .nav-tab:hover { color: var(--ink); }
+
+  .nav-tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .nav-tab .tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-size: 0.6rem;
+    margin-left: 0.4rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .nav-tab .tab-count.has-done { opacity: 1; }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 4rem;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .section-desc {
+    margin-top: 0.5rem;
+    font-size: 0.88rem;
+    color: rgba(15,15,15,0.55);
+    max-width: 580px;
+  }
+
+  /* ── SUBSECTION ── */
+  .subsection {
+    margin-bottom: 2.5rem;
+  }
+
+  .subsection-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .subsection-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(26,79,138,0.2);
+  }
+
+  /* ── CHECKLIST ITEMS ── */
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.85rem 1rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .checklist-item:hover {
+    border-color: rgba(15,15,15,0.2);
+    box-shadow: var(--shadow);
+    transform: translateX(2px);
+  }
+
+  .checklist-item.critical {
+    border-left: 3px solid var(--warn);
+  }
+
+  .checklist-item.critical .item-text {
+    font-weight: 500;
+  }
+
+  .checklist-item.done {
+    background: #f0faf4;
+    border-color: rgba(26,107,58,0.25);
+  }
+
+  .checklist-item.done .item-text {
+    color: rgba(15,15,15,0.4);
+    text-decoration: line-through;
+    text-decoration-color: rgba(26,107,58,0.4);
+  }
+
+  .check-box {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(15,15,15,0.2);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    margin-top: 1px;
+  }
+
+  .checklist-item.done .check-box {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .check-icon {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.2s;
+  }
+
+  .checklist-item.done .check-icon {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .item-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--ink);
+    transition: all 0.2s;
+  }
+
+  .critical-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warn);
+    background: rgba(139,26,26,0.08);
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    border-left: 3px solid;
+    padding: 1rem 1.25rem;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 1.5rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .alert-warning {
+    border-color: var(--warn);
+    background: rgba(139,26,26,0.05);
+    color: rgba(15,15,15,0.8);
+  }
+
+  .alert-info {
+    border-color: var(--accent2);
+    background: rgba(26,79,138,0.05);
+  }
+
+  .alert strong {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+    color: var(--warn);
+  }
+
+  .alert-info strong { color: var(--accent2); }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    margin-bottom: 2rem;
+  }
+
+  .compare-table th {
+    padding: 0.7rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .compare-table th:first-child {
+    background: rgba(139,26,26,0.08);
+    color: var(--warn);
+    border-radius: 6px 0 0 0;
+  }
+
+  .compare-table th:last-child {
+    background: rgba(26,107,58,0.08);
+    color: var(--green);
+    border-radius: 0 6px 0 0;
+  }
+
+  .compare-table td {
+    padding: 0.85rem 1rem;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .compare-table tr:nth-child(odd) td:first-child { background: rgba(139,26,26,0.03); }
+  .compare-table tr:nth-child(odd) td:last-child { background: rgba(26,107,58,0.03); }
+  .compare-table tr:nth-child(even) td { background: rgba(15,15,15,0.02); }
+
+  .compare-table td:first-child {
+    color: rgba(15,15,15,0.5);
+    border-right: 1px solid var(--border);
+    font-style: italic;
+  }
+
+  .compare-table td:last-child { color: var(--ink); font-weight: 500; }
+
+  .compare-table tr { border-bottom: 1px solid var(--border); }
+
+  /* ── STEP TABLE ── */
+  .step-list { display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .step-item {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr 1fr;
+    gap: 1rem;
+    align-items: start;
+    padding: 0.85rem 1rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.875rem;
+  }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: rgba(15,15,15,0.12);
+    line-height: 1;
+    padding-top: 2px;
+  }
+
+  .step-action { font-weight: 500; }
+  .step-why { color: rgba(15,15,15,0.55); font-size: 0.84rem; }
+
+  /* ── EXAMPLE BLOCKS ── */
+  .example-block {
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+
+  .example-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+  }
+
+  .example-bad .example-label {
+    background: rgba(139,26,26,0.1);
+    color: var(--warn);
+  }
+
+  .example-good .example-label {
+    background: rgba(26,107,58,0.1);
+    color: var(--green);
+  }
+
+  .example-text {
+    padding: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    font-style: italic;
+    border: 1px solid;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+  }
+
+  .example-bad .example-text {
+    border-color: rgba(139,26,26,0.15);
+    background: rgba(139,26,26,0.03);
+    color: rgba(15,15,15,0.6);
+  }
+
+  .example-good .example-text {
+    border-color: rgba(26,107,58,0.2);
+    background: rgba(26,107,58,0.03);
+    color: var(--ink);
+  }
+
+  /* ── FLOW TABLE ── */
+  .flow-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+
+  .flow-table thead th {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.7rem 1rem;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .flow-table tbody tr { border-bottom: 1px solid var(--border); }
+
+  .flow-table tbody tr:nth-child(even) { background: rgba(15,15,15,0.02); }
+
+  .flow-table tbody td {
+    padding: 0.75rem 1rem;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .flow-table tbody td:first-child {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--accent2);
+    white-space: nowrap;
+  }
+
+  .flow-table tbody td:nth-child(2) { font-weight: 500; }
+  .flow-table tbody td:last-child { color: rgba(15,15,15,0.55); font-size: 0.84rem; }
+
+  /* ── CLICHE LIST ── */
+  .cliche-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 600px) { .cliche-grid { grid-template-columns: 1fr; } }
+
+  .cliche-item {
+    background: rgba(139,26,26,0.05);
+    border: 1px solid rgba(139,26,26,0.15);
+    border-radius: 6px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: rgba(15,15,15,0.65);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .cliche-item::before {
+    content: '×';
+    color: var(--warn);
+    font-style: normal;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    margin-top: -1px;
+  }
+
+  /* ── RESET BUTTON ── */
+  .reset-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+    color: rgba(15,15,15,0.5);
+    transition: all 0.2s;
+    margin-left: auto;
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .reset-btn:hover {
+    border-color: var(--warn);
+    color: var(--warn);
+  }
+
+  /* ── SCORE CARD ── */
+  .score-card {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 8px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 580px) { .score-card { grid-template-columns: 1fr; } }
+
+  .score-item { text-align: center; }
+
+  .score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    line-height: 1;
+    display: block;
+  }
+
+  .score-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.45);
+    margin-top: 0.4rem;
+    display: block;
+  }
+
+  .score-item:nth-child(2) .score-num { color: var(--accent); }
+  .score-item:nth-child(3) .score-num { color: #5db870; }
+
+  /* ── VERDICT ── */
+  .verdict-box {
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .verdict-icon { font-size: 2rem; flex-shrink: 0; }
+
+  .verdict-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .verdict-msg { font-size: 0.85rem; color: rgba(15,15,15,0.65); margin-top: 0.2rem; }
+
+  .verdict-danger { background: rgba(139,26,26,0.07); border: 1px solid rgba(139,26,26,0.2); }
+  .verdict-warn   { background: rgba(184,134,11,0.07); border: 1px solid rgba(184,134,11,0.2); }
+  .verdict-ok     { background: rgba(26,107,58,0.07); border: 1px solid rgba(26,107,58,0.2); }
+  .verdict-great  { background: rgba(26,79,138,0.07); border: 1px solid rgba(26,79,138,0.2); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    header { padding: 2rem 1.25rem; }
+    main { padding: 1.5rem 1.25rem 3rem; }
+    .nav-tabs { padding: 0 0.5rem; }
+    .step-item { grid-template-columns: 2rem 1fr; }
+    .step-why { grid-column: 2 / -1; }
+  }
+
+  /* ── TOOLTIP ── */
+  [data-tip] { position: relative; }
+
+  [data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 6px);
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* ── SCROLL TO TOP ── */
+  .scroll-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 40px;
+    height: 40px;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    z-index: 200;
+  }
+
+  .scroll-top.visible { opacity: 1; transform: translateY(0); }
+  .scroll-top:hover { background: var(--accent); }
+
+  /* Print */
+  @media print {
+    .nav-tabs, .scroll-top, .reset-btn { display: none !important; }
+    .section { display: block !important; page-break-after: always; }
+    header::after { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-tag">Master Reference Guide</div>
+    <h1>Letter of Motivation<br>Checklist</h1>
+    <p class="header-sub">Complete self-evaluation tool based on DAAD, Charité Molecular Medicine &amp; Sustainable Water Management guidelines.</p>
+    <div class="progress-wrap">
+      <div class="progress-pct" id="pct">0%</div>
+      <div style="flex:1">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">0 of 0 items checked</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-tabs" role="tablist">
+  <button class="nav-tab active" onclick="switchTab(0, this)" role="tab">
+    §1 Content <span class="tab-count" id="tc0"></span>
+  </button>
+  <button class="nav-tab" onclick="switchTab(1, this)" role="tab">
+    §2 Mistakes <span class="tab-count" id="tc1"></span>
+  </button>
+  <button class="nav-tab" onclick="switchTab(2, this)" role="tab">
+    §3 Writing <span class="tab-count" id="tc2"></span>
+  </button>
+  <button class="nav-tab" onclick="switchTab(3, this)" role="tab">
+    §4 Process <span class="tab-count" id="tc3"></span>
+  </button>
+  <button class="nav-tab" onclick="switchTab(4, this)" role="tab">
+    §5 Examples
+  </button>
+  <button class="nav-tab" onclick="switchTab(5, this)" role="tab">
+    §6 Final Check <span class="tab-count" id="tc5"></span>
+  </button>
+</nav>
+
+<main>
+
+  <!-- ══════════════════════════════ SECTION 1 ══════════════════════════════ -->
+  <section class="section active" id="s0">
+    <div class="section-header">
+      <div class="section-number">Section 01</div>
+      <div class="section-title">Content Requirements</div>
+      <div class="section-desc">What your LOM must address. Tick each point you have covered. Not all questions must be answered — but most should be.</div>
+    </div>
+
+    <button class="reset-btn" onclick="resetSection(0)">Reset this section</button>
+
+    <div class="subsection">
+      <div class="subsection-title">Professional Goals &amp; Vision</div>
+      <ul class="checklist" id="cl-s0">
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have clearly stated my professional goal — what sector or role I aim for after the Master's.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have explained how I intend to contribute to the social, political, or technical development of my home country once in that position.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have supported my claims with facts, figures, or specific references from books/newspapers/personal experience.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Why This Programme?</div>
+      <ul class="checklist">
+        <li class="checklist-item critical" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have explained specifically why I applied to this particular programme — not just any programme.</span>
+          <span class="critical-badge">Critical</span>
+        </li>
+        <li class="checklist-item critical" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have named and discussed specific courses in the programme that are beneficial to my professional goals.</span>
+          <span class="critical-badge">Critical</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have thoroughly researched the programme — my references are specific, not generic or vague.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Why I Am the Right Candidate</div>
+      <ul class="checklist">
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have shown what knowledge and skills from my previous education will be useful for this programme.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have mentioned relevant professional experience (jobs, projects, internships, thesis work, publications).</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have mentioned relevant experience as a member of organizations (associations, NGOs, volunteer service) — with proof if applicable.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have honestly assessed my personality strengths (leadership, initiative, making a difference) with concrete evidence — not empty claims.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Why Germany?</div>
+      <ul class="checklist">
+        <li class="checklist-item critical" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have explained why I specifically want to study in Germany — not just any country — with concrete reasons.</span>
+          <span class="critical-badge">Critical</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have shown knowledge of the German university system and how it differs from my home university (research: study-in.de).</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have mentioned something in Germany (society, economy, technology) that could serve as a model for my home country — with specific sources.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">(For technical subjects) I have named specific German technology I would like to apply in my home country and explained why.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have mentioned specific German organizations, institutions, or companies I want to visit or learn from, with reasons.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">For Research / Charité-Style Programmes</div>
+      <ul class="checklist">
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have described my academic/research background in my own words — not just repeating CV facts.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have described my specific intellectual interest in the field — what intrigues me and precisely WHY, with specific details.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have detailed any research experience — lab work, techniques, projects — with specific details about what I did and learned.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have described specific research ideas I would like to pursue in the programme.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Structural Flow — LOM Narrative Arc</div>
+      <table class="flow-table">
+        <thead>
+          <tr><th>#</th><th>Element</th><th>Key Question Answered</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>01</td><td>Why pursue higher studies?</td><td>What motivates you academically to go further?</td></tr>
+          <tr><td>02</td><td>Why this university/programme?</td><td>What specifically draws you to this institution?</td></tr>
+          <tr><td>03</td><td>Your relevant experience</td><td>What have you done that qualifies you?</td></tr>
+          <tr><td>04</td><td>How experience fits the field</td><td>How does your background connect to the programme?</td></tr>
+          <tr><td>05</td><td>Research/professional ideas</td><td>What fresh ideas or perspective do you bring?</td></tr>
+          <tr><td>06</td><td>Future contribution</td><td>How will you add value using this degree?</td></tr>
+          <tr><td>07</td><td>How the degree helps your goals</td><td>What milestones will it unlock for you?</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ SECTION 2 ══════════════════════════════ -->
+  <section class="section" id="s1">
+    <div class="section-header">
+      <div class="section-number">Section 02</div>
+      <div class="section-title">Critical Mistakes to Avoid</div>
+      <div class="section-desc">These are the most common reasons for rejection. Items marked <strong>Critical</strong> can disqualify your application on their own.</div>
+    </div>
+
+    <div class="alert alert-warning">
+      <strong>⚠ Warning</strong>
+      A single serious violation from this section can remove your application from consideration entirely. Review every item before submitting.
+    </div>
+
+    <button class="reset-btn" onclick="resetSection(1)">Reset this section</button>
+
+    <div class="subsection">
+      <div class="subsection-title">2.1 — Starting With Your CV</div>
+      <ul class="checklist">
+        <li class="checklist-item critical" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">My LOM does NOT start by repeating my CV. The committee already has it. I open with something compelling instead.</span>
+          <span class="critical-badge">Critical</span>
+        </li>
+        <li class="checklist-item critical" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">My opening paragraph does NOT list degrees, grades, or a chronological account of my education.</span>
+          <span class="critical-badge">Critical</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">2.2 — Clichés (A Single One Can Disqualify You)</div>
+      <div class="alert alert-warning">
+        <strong>Rule</strong>
+        These phrases appear in 50%+ of all LOMs received. They signal intellectual laziness or arrogance. NEVER use them.
+      </div>
+      <div class="cliche-grid">
+        <div class="cliche-item">"I have always been passionate/fascinated by [field]."</div>
+        <div class="cliche-item">"I am highly motivated to study at your prestigious university."</div>
+        <div class="cliche-item">"My greatest ambition is to pursue research at the highest level."</div>
+        <div class="cliche-item">"Since childhood, I have dreamed of becoming a scientist."</div>
+        <div class="cliche-item">"I believe I am the right candidate for your esteemed programme."</div>
+        <div class="cliche-item">"This programme aligns perfectly with my career goals."</div>
+        <div class="cliche-item">"I have always been interested in science, especially biology."</div>
+        <div class="cliche-item">"I am a hard-working, dedicated, and motivated student."</div>
+      </div>
+      <ul class="checklist">
+        <li class="checklist-item critical" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">My LOM contains NONE of the clichéd phrases listed above. I have replaced each one with a specific, original statement that SHOWS the quality instead of claiming it.</span>
+          <span class="critical-badge">Critical</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">2.3 — Plagiarism</div>
+      <ul class="checklist">
+        <li class="checklist-item critical" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have NOT copied any text from the university/programme website. (Admissions committees wrote it themselves — they will recognize it.)</span>
+          <span class="critical-badge">Critical</span>
+        </li>
+        <li class="checklist-item critical" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have NOT used text from sample LOMs found online, or paraphrased them so closely that the source is obvious.</span>
+          <span class="critical-badge">Critical</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">2.4 — Religious Motivations</div>
+      <ul class="checklist">
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have NOT based my LOM on religious beliefs or spiritual calling, even if genuinely inspiring. The committee is interested only in intellectual motivations.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">2.5 — Altruistic / Sentimental Motivations</div>
+      <ul class="checklist">
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have NOT centered my LOM around altruistic motivations (e.g., "I want to save my country from poverty"). These sound like TV commercials and come across as immature.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">My intellectual motivations lead the LOM. Social impact is mentioned only as a secondary benefit, if at all.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">2.6 — Childhood / Pre-University Stories</div>
+      <ul class="checklist">
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have NOT focused on school events, childhood teachers who inspired me, or early family stories. These make me sound immature.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have NOT mentioned a "childhood dream" of becoming a scientist/engineer/doctor as my primary motivation.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">2.7 — Weak Verbs &amp; Passive Writing</div>
+      <ul class="checklist">
+        <li class="checklist-item critical" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have scanned my LOM and rewritten all sentences overusing "is", "are", "was", "were", "be", "been" — these must be replaced with vivid, specific verbs.</span>
+          <span class="critical-badge">Critical</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have replaced generic adjectives ("cool", "amazing", "fascinating", "interesting") with precise, specific language.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">2.8 — Flattery &amp; Over-Formality</div>
+      <ul class="checklist">
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have NOT included excessive praise of the university ("your world-renowned and esteemed institution"). My tone is sincere and direct.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have avoided flowery, elaborate, or overly formal language. My tone is professional, reflective, and factual.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ SECTION 3 ══════════════════════════════ -->
+  <section class="section" id="s2">
+    <div class="section-header">
+      <div class="section-number">Section 03</div>
+      <div class="section-title">Writing Quality</div>
+      <div class="section-desc">The "Show, Don't Tell" principle applied. Check that your LOM actually demonstrates your qualities rather than just claiming them.</div>
+    </div>
+
+    <div class="alert alert-info">
+      <strong>The Core Rule</strong>
+      For every quality you claim (motivated, curious, hardworking), there must be a specific story or example in your LOM that SHOWS that quality in action. If you can only say it, not show it — rewrite.
+    </div>
+
+    <button class="reset-btn" onclick="resetSection(2)">Reset this section</button>
+
+    <div class="subsection">
+      <div class="subsection-title">Show, Don't Tell</div>
+      <ul class="checklist">
+        <li class="checklist-item critical" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">For every quality I claim (motivated, curious, hardworking, creative), I can point to a specific example or story that DEMONSTRATES it — not just states it.</span>
+          <span class="critical-badge">Critical</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have replaced all "I am [adjective]" statements with a brief narrative that SHOWS that quality in action.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have included specific details: names of courses, techniques, projects, papers I read, results I achieved — not vague summaries.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Depth &amp; Specificity</div>
+      <ul class="checklist">
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have gone beyond surface-level descriptions. For each point, I asked "Why?" and "How?" repeatedly until I reached a specific, personal answer.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I can justify WHY I chose this field — not just state that I did. The "why" is personal, specific, and honest.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have named specific courses, professors, research groups, or publications at the target university — showing I genuinely researched the programme.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have included at least some facts or figures to support my points about my home country, the field, or the programme.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Tone &amp; Style</div>
+      <ul class="checklist">
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">My tone is professional, serious, and reflective — not casual, not overly formal, not sentimental.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">My writing is honest and grounded — no exaggeration, no grandiose claims I cannot back up with specifics.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">A reader can sense my intellectual curiosity and enthusiasm through HOW I write — without me stating "I am enthusiastic" anywhere.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Structure &amp; Length</div>
+      <ul class="checklist">
+        <li class="checklist-item critical" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">My LOM is maximum 2–3 pages (check the specific programme's limit — many require exactly 2 pages).</span>
+          <span class="critical-badge">Critical</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">The LOM flows logically: background → motivation → fit → future goals. There is a clear narrative thread.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I did NOT include the outline or any question headings inside the final text — it reads as a flowing essay, not a Q&amp;A.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">There is no unnecessary repetition. Every sentence earns its place.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Grammar, Spelling &amp; Proofreading</div>
+      <ul class="checklist">
+        <li class="checklist-item critical" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have proofread after a 24–48 hour break. Fresh eyes catch errors that familiarity hides.</span>
+          <span class="critical-badge">Critical</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">Grammar, spelling, and punctuation are correct throughout — spellchecked AND manually reviewed.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">At least one other person (ideally a native English speaker or someone with academic writing experience) has reviewed it.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I am prepared to discuss everything in this LOM during a pre-selection interview — it is entirely honest and genuinely mine.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ SECTION 4 ══════════════════════════════ -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <div class="section-number">Section 04</div>
+      <div class="section-title">Recommended Process</div>
+      <div class="section-desc">Follow this 13-step process. Each step exists for a reason — skipping them is how weak LOMs happen.</div>
+    </div>
+
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-num">01</div>
+        <div class="step-action">Start EARLY — never write in one evening</div>
+        <div class="step-why">Quality reflection takes time. Rushed LOMs are always weak.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">02</div>
+        <div class="step-action">Read programme requirements thoroughly</div>
+        <div class="step-why">Generic LOMs are easily spotted and rejected. Tailor everything.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">03</div>
+        <div class="step-action">Research the university, courses, professors</div>
+        <div class="step-why">Specific references show genuine interest and serious preparation.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">04</div>
+        <div class="step-action">Reflect on all content questions (Section 1)</div>
+        <div class="step-why">Ensures you don't miss important points the committee expects.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">05</div>
+        <div class="step-action">Write a free-form "brain dump" draft</div>
+        <div class="step-why">Clichés appear first, then get replaced with honest, specific content.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">06</div>
+        <div class="step-action">For each claim, ask "Why?" and "How?" repeatedly</div>
+        <div class="step-why">This produces deep, specific, original content that stands out.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">07</div>
+        <div class="step-action">Write a structural outline</div>
+        <div class="step-why">Ensures logical flow before committing to the full text.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">08</div>
+        <div class="step-action">Write the full draft without stopping to edit</div>
+        <div class="step-why">Editing while writing kills momentum and creative thinking.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">09</div>
+        <div class="step-action">Revise: replace all weak verbs and adjectives</div>
+        <div class="step-why">This single step dramatically improves quality and specificity.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">10</div>
+        <div class="step-action">Eliminate all clichés (Section 2.2 checklist)</div>
+        <div class="step-why">Clichés are a direct and common path to rejection.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">11</div>
+        <div class="step-action">Cut to length — maximum 2–3 pages</div>
+        <div class="step-why">Concise writing shows respect for the reader's time and strong judgment.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">12</div>
+        <div class="step-action">Set aside 24–48 hours, then proofread</div>
+        <div class="step-why">Fresh perspective catches errors you missed while writing.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">13</div>
+        <div class="step-action">Have at least one other person review it</div>
+        <div class="step-why">External reviewers catch blind spots in logic, tone, and errors.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ SECTION 5 ══════════════════════════════ -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <div class="section-number">Section 05</div>
+      <div class="section-title">Before &amp; After Examples</div>
+      <div class="section-desc">Study these examples to understand the difference between telling and showing. Notice the verbs, the specificity, the voice.</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Example 1 — Describing Academic Experience</div>
+      <div class="example-block example-bad">
+        <div class="example-label">❌ Weak — Full of clichés and passive verbs</div>
+        <div class="example-text">"My biology courses were especially interesting. The topics related to cancer were among my favorites. The related research project was also extremely fascinating. In the lab I was thrilled to be working with cell cultures. At first the techniques involved were difficult, but I was stubborn in my wish to be very good, and finally I was successful."</div>
+      </div>
+      <div class="example-block example-good">
+        <div class="example-label">✅ Strong — Specific, vivid, showing not telling</div>
+        <div class="example-text">"At university my biology courses captivated my interest the most, not only because the facts themselves interested me, but also because behind each fact lurked the fascinating detective story of its discovery. I found the topics related to cancer especially engaging. Here, the complexity of the mechanisms involved presented a particularly compelling drama, and one filled with plenty of remaining mysteries. Working with cell cultures in a related research project thrilled me too as I had always read about the technique but had never had the opportunity to perform it myself. Initially I stumbled a great deal. But with stubborn persistence I finally mastered the procedure and in the end achieved the best results in my group."</div>
+      </div>
+      <div class="alert alert-info" style="margin-top: 1rem;">
+        <strong>What improved</strong>
+        Specific verbs (captivated, lurked, stumbled, mastered), concrete details ("best results in my group"), and intellectual framing ("detective story of its discovery"). The reader senses pride and curiosity — without being told either existed.
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Example 2 — Explaining Motivation for Germany</div>
+      <div class="example-block example-bad">
+        <div class="example-label">❌ Weak — Generic, clichéd, no specifics</div>
+        <div class="example-text">"Germany is a very advanced country with excellent universities. I believe studying there will help me achieve my goals and contribute to my home country."</div>
+      </div>
+      <div class="example-block example-good">
+        <div class="example-label">✅ Strong — Specific institution, specific technology, specific relevance</div>
+        <div class="example-text">"Germany's Helmholtz Association has produced some of the most rigorous research on constructed wetland systems for wastewater treatment — a technology I believe is directly transferable to Bangladesh's low-lying delta regions, where conventional treatment infrastructure is often economically or geographically unfeasible. My aim is to study these systems at TU Dresden, whose Civil Engineering faculty has published extensively on low-cost decentralized sanitation solutions for the Global South."</div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Weak vs. Strong — Quick Reference</div>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>❌ Tell (Weak)</th>
+            <th>✅ Show (Strong)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>"I was very interested in biochemistry."</td>
+            <td>"The dynamic interplay of enzyme kinetics in DNA transcription consumed my thinking long after the lecture ended."</td>
+          </tr>
+          <tr>
+            <td>"I am a hard worker."</td>
+            <td>"I repeated the PCR protocol eleven times across three evenings until I produced clean, reproducible results."</td>
+          </tr>
+          <tr>
+            <td>"I am motivated to study in Germany."</td>
+            <td>"Germany's leadership in constructed wetland technology is directly relevant to Bangladesh's delta management challenges."</td>
+          </tr>
+          <tr>
+            <td>"I love research."</td>
+            <td>"During my thesis, I found myself reading papers at midnight — not because I had to, but because I genuinely needed to know the answer."</td>
+          </tr>
+          <tr>
+            <td>"This programme aligns with my goals."</td>
+            <td>"The Sustainable Urban Development module, particularly its focus on integrated water resource modelling, directly addresses the gap I identified during my internship at DWASA."</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ SECTION 6 ══════════════════════════════ -->
+  <section class="section" id="s5">
+    <div class="section-header">
+      <div class="section-number">Section 06</div>
+      <div class="section-title">Final Sign-Off Checklist</div>
+      <div class="section-desc">Your last gate before submission. Every box must be ticked. If any box cannot be ticked, revise before submitting.</div>
+    </div>
+
+    <div class="score-card" id="scoreCard">
+      <div class="score-item">
+        <span class="score-num" id="totalDone">0</span>
+        <span class="score-label">Items checked</span>
+      </div>
+      <div class="score-item">
+        <span class="score-num" id="criticalLeft">0</span>
+        <span class="score-label">Critical items left</span>
+      </div>
+      <div class="score-item">
+        <span class="score-num" id="overallPct">0%</span>
+        <span class="score-label">Overall readiness</span>
+      </div>
+    </div>
+
+    <div id="verdictBox"></div>
+
+    <button class="reset-btn" onclick="resetSection(5)">Reset this section</button>
+
+    <div class="subsection">
+      <div class="subsection-title">Content</div>
+      <ul class="checklist">
+        <li class="checklist-item critical" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">My LOM does NOT start by repeating my CV.</span>
+          <span class="critical-badge">Critical</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have clearly stated my professional goals.</span>
+        </li>
+        <li class="checklist-item critical" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have explained why I chose this specific programme and named specific courses.</span>
+          <span class="critical-badge">Critical</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have explained why I want to study in Germany with concrete and specific reasons.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have described my background in a way that reveals who I am — not just what I did.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have discussed my future plans and how this degree will help achieve them.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have included facts, figures, or specific references to support my points.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Writing Quality</div>
+      <ul class="checklist">
+        <li class="checklist-item critical" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have NOT used ANY of the clichéd phrases listed in Section 2.2.</span>
+          <span class="critical-badge">Critical</span>
+        </li>
+        <li class="checklist-item critical" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have NOT plagiarized from any source — the LOM is entirely my own original writing.</span>
+          <span class="critical-badge">Critical</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have replaced all "I am [adjective]" claims with concrete examples that SHOW those qualities.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">Weak verbs (is, are, was, make, have) have been replaced with vivid, specific verbs.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">Religious or sentimental motivations are NOT the primary focus of the LOM.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">Childhood/pre-university stories are NOT focused on. The LOM focuses on university-level experience.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">My tone is professional, honest, intellectually serious — no excessive flattery or flowery language.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Format &amp; Length</div>
+      <ul class="checklist">
+        <li class="checklist-item critical" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">My LOM is within the required length (2–3 pages, or the specific programme limit).</span>
+          <span class="critical-badge">Critical</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I did NOT include the outline or question headings inside the final text.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">There is a clear logical flow and no unnecessary repetition.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Proofreading</div>
+      <ul class="checklist">
+        <li class="checklist-item critical" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I have proofread after a 24–48 hour break.</span>
+          <span class="critical-badge">Critical</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">Grammar, spelling, and punctuation are correct throughout.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">At least one other person has reviewed it.</span>
+        </li>
+        <li class="checklist-item" onclick="toggle(this)">
+          <div class="check-box"><svg class="check-icon" width="11" height="8" viewBox="0 0 11 8"><polyline points="1,4 4,7 10,1" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="item-text">I am prepared to discuss everything in this LOM during a pre-selection interview.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  // ── STATE ──
+  const STATE_KEY = 'lom_checklist_v1';
+
+  function loadState() {
+    try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}'); } catch { return {}; }
+  }
+
+  function saveState(state) {
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  // ── INIT ──
+  document.addEventListener('DOMContentLoaded', () => {
+    const state = loadState();
+    const allItems = document.querySelectorAll('.checklist-item');
+    allItems.forEach((item, idx) => {
+      item.dataset.idx = idx;
+      if (state[idx]) item.classList.add('done');
+    });
+    updateProgress();
+    updateScoreCard();
+  });
+
+  // ── TOGGLE ──
+  function toggle(el) {
+    el.classList.toggle('done');
+    const state = loadState();
+    state[el.dataset.idx] = el.classList.contains('done');
+    saveState(state);
+    updateProgress();
+    updateTabCounts();
+    updateScoreCard();
+  }
+
+  // ── PROGRESS ──
+  function updateProgress() {
+    const all = document.querySelectorAll('.checklist-item');
+    const done = document.querySelectorAll('.checklist-item.done');
+    const pct = all.length ? Math.round(done.length / all.length * 100) : 0;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = `${done.length} of ${all.length} items checked`;
+    document.getElementById('pct').textContent = pct + '%';
+    updateTabCounts();
+  }
+
+  function updateTabCounts() {
+    [0,1,2,5].forEach(si => {
+      const sec = document.getElementById('s' + si);
+      if (!sec) return;
+      const done = sec.querySelectorAll('.checklist-item.done').length;
+      const el = document.getElementById('tc' + si);
+      if (!el) return;
+      if (done > 0) {
+        el.textContent = done;
+        el.classList.add('has-done');
+      } else {
+        el.textContent = '';
+        el.classList.remove('has-done');
+      }
+    });
+  }
+
+  // ── SCORE CARD ──
+  function updateScoreCard() {
+    const all = document.querySelectorAll('.checklist-item');
+    const done = document.querySelectorAll('.checklist-item.done');
+    const criticals = document.querySelectorAll('.checklist-item.critical');
+    const critDone = document.querySelectorAll('.checklist-item.critical.done');
+    const critLeft = criticals.length - critDone.length;
+    const pct = all.length ? Math.round(done.length / all.length * 100) : 0;
+
+    const td = document.getElementById('totalDone');
+    const cl = document.getElementById('criticalLeft');
+    const op = document.getElementById('overallPct');
+    if (td) td.textContent = done.length;
+    if (cl) cl.textContent = critLeft;
+    if (op) op.textContent = pct + '%';
+
+    // Verdict
+    const vb = document.getElementById('verdictBox');
+    if (!vb) return;
+
+    let cls, icon, title, msg;
+    if (critLeft > 0) {
+      cls = 'verdict-danger';
+      icon = '🚫';
+      title = 'Not Ready — Critical Items Remain';
+      msg = `You have ${critLeft} critical item${critLeft > 1 ? 's' : ''} unchecked. These alone can get your application rejected. Fix them before anything else.`;
+    } else if (pct < 60) {
+      cls = 'verdict-warn';
+      icon = '⚠️';
+      title = 'Needs More Work';
+      msg = `${pct}% complete. No critical items remain, but there's still significant ground to cover. Go back through Sections 1–3 carefully.`;
+    } else if (pct < 85) {
+      cls = 'verdict-ok';
+      icon = '📋';
+      title = 'Good Progress — Almost There';
+      msg = `${pct}% complete. You're in good shape. Review any unchecked items and make sure they're genuinely covered in your LOM.`;
+    } else {
+      cls = 'verdict-great';
+      icon = '✅';
+      title = 'Ready to Submit';
+      msg = `${pct}% complete with all critical items checked. Your LOM has been through a thorough review. Good luck!`;
+    }
+
+    vb.innerHTML = `
+      <div class="verdict-box ${cls}">
+        <div class="verdict-icon">${icon}</div>
+        <div>
+          <div class="verdict-title">${title}</div>
+          <div class="verdict-msg">${msg}</div>
+        </div>
+      </div>`;
+  }
+
+  // ── TAB SWITCHING ──
+  function switchTab(idx, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('s' + idx).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── RESET SECTION ──
+  function resetSection(si) {
+    if (!confirm('Reset all checks in this section?')) return;
+    const state = loadState();
+    const items = document.querySelectorAll('#s' + si + ' .checklist-item');
+    items.forEach(item => {
+      item.classList.remove('done');
+      delete state[item.dataset.idx];
+    });
+    saveState(state);
+    updateProgress();
+    updateScoreCard();
+  }
+
+  // ── SCROLL TOP ──
+  const scrollTopBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    scrollTopBtn.classList.toggle('visible', window.scrollY > 300);
+  });
+</script>
+</body>
+</html>
